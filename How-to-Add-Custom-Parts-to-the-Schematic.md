@@ -17,3 +17,6 @@ Unfortunately, these three files are stored in different fashions. KiCAD symbols
 | Footprint | The physical space allocated on the PCB to place a component. | .kicad_mod                                           | File in a .pretty folder              | Common               | Easy                       |
 | 3D Model  | A model displaying the 3D shape of a component.               | .step, .stp                                          | File directly pointed to by footprint | Uncommon             | Hard (unless you like CAD) |
 
+# Symbols
+
+First, open the Symbol Editor icon, either from the KiCAD main window or from the schematic editor.
