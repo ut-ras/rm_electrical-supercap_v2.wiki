@@ -9,8 +9,8 @@ These three files can then be linked together to form a cohesive "component" for
 
 Unfortunately, these three files are stored in different fashions. KiCAD symbols are stored in symbol library files (.kicad_sym), footprints are stored in special .pretty libraries, and 3D models are stored... wherever, but they usually get put in a dedicated 3D model folder for organization's sake. There's lots of differences, so here's a table to keep things tidy:
 
-| File | Description | File Extension (not including conversion-compatible) | Storage Method | Ease of Availability | Ease of Creation |
-| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| Symbol | The schematic's representation of an electrical component. | .kicad_sym (not a separate file) | Entry in a library file | Semi-Common | Easy |
-| Footprint | The physical space allocated on the PCB to place a component. | .kicad_mod | File in a .pretty folder | Common | Easy |
-| 3D Model | A model displaying the 3D shape of a component. | .step, .stp | File directly pointed to by footprint | Uncommon | Hard (unless you like CAD) |
+| File      | Description                                                   | File Extension (not including conversion-compatible) | Storage Method                        | Ease of Availability | Ease of Creation           |
+|-----------|---------------------------------------------------------------|------------------------------------------------------|---------------------------------------|----------------------|----------------------------|
+| Symbol    | The schematic's representation of an electrical component.    | .kicad_sym (not a separate file)                     | Entry in a library file               | Semi-Common          | Easy                       |
+| Footprint | The physical space allocated on the PCB to place a component. | .kicad_mod                                           | File in a .pretty folder              | Common               | Easy                       |
+| 3D Model  | A model displaying the 3D shape of a component.               | .step, .stp                                          | File directly pointed to by footprint | Uncommon             | Hard (unless you like CAD) |
