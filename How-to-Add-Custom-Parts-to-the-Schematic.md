@@ -1,5 +1,7 @@
 Added per request by Heath Luebson. 
 
+# Overview
+
 Adding custom parts to KiCAD is a somewhat tedious process, but the overall idea is quite simple. "Components" in KiCAD project are really a combination of 2 (or 3) separate files:
 1. A symbol,
 2. A footprint, and
@@ -14,3 +16,4 @@ Unfortunately, these three files are stored in different fashions. KiCAD symbols
 | Symbol    | The schematic's representation of an electrical component.    | .kicad_sym (not a separate file)                     | Entry in a library file               | Semi-Common          | Easy                       |
 | Footprint | The physical space allocated on the PCB to place a component. | .kicad_mod                                           | File in a .pretty folder              | Common               | Easy                       |
 | 3D Model  | A model displaying the 3D shape of a component.               | .step, .stp                                          | File directly pointed to by footprint | Uncommon             | Hard (unless you like CAD) |
+
