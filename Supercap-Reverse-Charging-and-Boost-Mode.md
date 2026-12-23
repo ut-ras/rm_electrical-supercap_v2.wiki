@@ -8,7 +8,7 @@
 
 The first section found a way to control battery current. Here we ask whether that same controller can move smoothly between storing energy in the supercaps and returning it to the battery/load connection. We check the current signs and the inverse transformation’s limit, then move to the state-space model.
 
-Current direction matters throughout this section. The slides use negative battery current for current flowing into the battery, and relate battery current to inductor current through $M(t)$. Keep both signs in view when reading the diagrams. The [sign-convention question on slide 21](Supercap-Reverse-Charging-and-Boost-Mode#slide-21) still needs confirmation before the displayed maximum is used as a signed current limit.
+Current direction matters throughout this section. The slides use negative battery current for current flowing into the battery, and relate battery current to inductor current through $M(t)$. Keep both signs in view when reading the diagrams. The [maximum on slide 21](Supercap-Reverse-Charging-and-Boost-Mode#slide-21) is a positive magnitude. Battery current during reverse charging is negative under the convention used here.
 
 [View slide 17](./assets/power-stage-modeling/slide-17.png)
 
@@ -66,11 +66,11 @@ Approximate the inductor impedance as zero. The negative voltage across the RL r
 $$
 \begin{array}{l}
 I_{bat}\left(t\right)=\frac{V_{G}\cdot M\left(t\right)^{2}-V_{C}\cdot M(t)}{R} \\
-I_{bat,max}=\frac{V_{C}^{2}}{4V_{G}R},M\left(t\right)=\frac{V_{C}}{2V_{G}}=K
+I_{bat,max}=\frac{V_{C}^{2}}{4V_{G}R},M\left(t\right)=\frac{V_{C}}{2V_{G}}=K_T
 \end{array}
 $$
 
-**Check the sign convention.** The result labelled $I_{bat,max}$ is positive as printed. The previous slide uses $I_{bat}<0$ for reverse charging. Confirm whether the positive result is meant as a magnitude before using it as a signed limit. The second expression on the slide uses $K$ while the completed-square expression uses $K_T$.
+BaRho80 confirmed that the positive $I_{bat,max}$ represents the **magnitude** of the maximum reverse current. Reverse charging still has $I_{bat}<0$. The wiki uses $K_T$ consistently in the expression above. The original slide uses $K$ at that point.
 
 $$
 \begin{array}{l}
@@ -87,7 +87,7 @@ Clamp the command so that $M_T(t)$ stays at or above $-K_T^2$. The model predict
 
 ## First time-domain test
 
-The source labels the time range “0s<t<????”. It shows the full trace and a zoom into the transition. The end time is left open here, as it is in the deck.
+The simulation was nominally intended to run for 100 seconds, but it blows up and ends prematurely, as BaRho80 confirmed. The figure shows the full trace and a zoom into the transition. The original slide leaves the end time as “????”.
 
 [![First reverse-charging run with a red arrow indicating the zoomed transition](./assets/power-stage-modeling/slide-22.png)](./assets/power-stage-modeling/slide-22.png)
 

@@ -33,9 +33,9 @@ $$
 
 ## Noise in the feedback loop
 
-The linear block diagram shows control disturbance $W(s)$, sensor noise $N(s)$, and rounding error. Simplify it to unity feedback by rolling rounding error into the sensor noise. The controller sees the sum of the plant output $Y(s)$ and the scaled noise $N(s)H(s)$.
+The linear block diagram shows control disturbance $W(s)$, sensor noise $N(s)$, and rounding error, which we call $E_{round}(s)$ here. Simplify it to unity feedback by rolling rounding error into the sensor noise. The controller sees the sum of the plant output $Y(s)$ and the scaled noise $N(s)H(s)$.
 
-The slide uses $D(s)$ for both the PI block and the rounding-error label. Follow the placement in the diagram to tell them apart.
+Use $D(s)$ for the PI controller and $E_{round}(s)$ for rounding error. BaRho80 confirmed that the repeated $D(s)$ was unintentional. The original diagram below keeps that repeated label.
 
 [![Original disturbance block diagram and its unity-feedback simplification](./assets/power-stage-modeling/slide-28.png)](./assets/power-stage-modeling/slide-28.png)
 
@@ -94,7 +94,7 @@ $$
 \begin{array}{l}
 R=0.08233\Omega \\
 V_{g}=24V \\
-L=28.306\mu F \\
+L=28.306\mu H \\
 K_{p}=2.13422 \\
 K_{i}=6207.54 \\
 E_{V_{g}}=0.55262\cdot 10^{-6} \\
@@ -103,7 +103,7 @@ E_{L}=0
 \end{array}
 $$
 
-**Check the unit on $L$.** The slide prints $28.306\,\mu\mathrm{F}$ alongside an inductance variable. The number and unit above are as printed.
+BaRho80 confirmed that $L=28.306\,\mu\mathrm{H}$. The wiki equation uses the corrected unit. The original slide image below still shows µF.
 
 [![Original sensitivity equations, listed component values, and error estimates including the printed unit for L](./assets/power-stage-modeling/slide-31.png)](./assets/power-stage-modeling/slide-31.png)
 

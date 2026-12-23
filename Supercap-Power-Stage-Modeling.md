@@ -27,7 +27,7 @@ These notes follow Egan’s presentation from the converter model to current con
 
 For a first pass, read them in that order. If you are working on one part of the board or firmware, start with that row and follow the previous-section links when you need the model behind it.
 
-Each topic links to the original slide. Keep those handy for plot labels, schematics, and equations marked for review.
+Each topic links to the original slide. The [50-slide checklist](Supercap-Slide-Checklist) records where the content landed, BaRho80’s corrections, and the remaining WIP items.
 
 [View slide 1](./assets/power-stage-modeling/slide-01.png)
 

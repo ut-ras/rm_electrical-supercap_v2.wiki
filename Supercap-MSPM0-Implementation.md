@@ -30,7 +30,9 @@ These slides record the implementation plan and its open work. DMA is still a po
 
 ## Data flow
 
-The diagram shows the four ADC inputs going through the Kalman filter, followed by the PI and feed-forward steps. The channel routes in this table are **as drawn on the slide**. Confirm the labels against the team’s channel assignments before using them for firmware.
+**WIP — ADC routing.** BaRho80 confirmed that the routing is still being worked out. The table and diagram keep the channel assignments **as drawn on the slide**. These assignments are provisional.
+
+The diagram shows the four ADC inputs going through the Kalman filter, followed by the PI and feed-forward steps.
 
 | ADC input | Signal label on ADC side | Filter output shown |
 | --- | --- | --- |
@@ -100,6 +102,8 @@ Two sorts of noise matter here. Both bridges going high causes common-mode excit
 <a name="slide-49"></a>
 
 ## Timing diagram
+
+**WIP.** BaRho80 asked to leave this timing sketch as it is for now.
 
 The original sketch shows four lanes for PWM, ADC, CPU, and ACL. The dashed marker and arrows are retained in the image. The slide gives no numerical scale or names for the individual arrows.
 

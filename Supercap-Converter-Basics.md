@@ -38,7 +38,7 @@ The converter has four switches in two half-bridges. It is the full-bridge analo
 | Low | Low | $0$ |
 | Low | High | $-V_g$ |
 
-**Check the source wording.** The bullet repeats $+V_g$ as the third option. The bottom-right drawing labels that fourth state $-V_g$, as shown in the table.
+BaRho80 confirmed that the repeated $+V_g$ in the original bullet is a typo. The fourth state is $-V_g$, as shown in the table and diagram. The source image below retains the typo.
 
 [![H-bridge converter and the four switch states, with the polarity of each voltage marked](./assets/power-stage-modeling/slide-05.png)](./assets/power-stage-modeling/slide-05.png)
 
