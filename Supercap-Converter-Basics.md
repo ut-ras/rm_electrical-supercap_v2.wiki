@@ -6,7 +6,22 @@
 
 ## Section 1
 
-Start with the four-switch bridge. The rest of this section builds the toy model and compares the two control approaches.
+The bridge changes the average voltage applied to the inductor and supercaps. We first replace the switching circuit with an averaged toy model, then use that model to connect the command to battery current. This is the model behind the feed-forward plus PI controller used later.
+
+### Symbols used here
+
+| Symbol | Meaning in this part of the deck |
+| --- | --- |
+| $V_g$ | Battery-side supply voltage |
+| $V_c$ or $v_c(t)$ | Supercapacitor voltage |
+| $I_{bat}(t)$ | Battery-side current, which the controller is trying to control |
+| $I_{RL}(t)$ or $i(t)$ | Current in the inductor branch |
+| $M(t)$ | Effective bridge conversion command, set by the two leg duties |
+| $R$ or $R_{ESR}$ | Series resistance used in the model |
+| $L$, $C$ | Inductance and supercapacitor capacitance |
+| $M_T(t)$, $K_T$ | Quantities introduced during the linearization below |
+
+The deck changes capitalization and subscripts between slides. The equations below keep the original notation. The [reverse-charging section](Supercap-Reverse-Charging-and-Boost-Mode) explains how current direction enters the model.
 
 [View slide 4](./assets/power-stage-modeling/slide-04.png)
 
@@ -85,23 +100,48 @@ The product-rule term $dM(t)/dt$ in $dI_{RL}(t)/dt$ is dropped here. The slide s
 
 Multiply the KVL equation by $M(t)$. Put the quadratic part into $M_T(t)$, then complete the square.
 
+Multiplying by the bridge command removes the divisions by that command.
+
 $$
-\begin{array}{l}
-M\left(t\right)^{2}\cdot V_{g}-M\left(t\right)\cdot V_{c}=R_{ESR}\cdot I_{bat}\left(t\right)+L\cdot \frac{d}{dt}I_{bat}(t) \\
-M_{T}\left(t\right)=M\left(t\right)^{2}-M\left(t\right)\cdot \frac{V_{c}}{V_{g}} \\
-M_{T}\left(t\right)=\left(M\left(t\right)-\frac{V_{c}}{2V_{g}}\right)^{2}-\left(\frac{V_{c}}{2V_{g}}\right)^{2} \\
+M\left(t\right)^{2}\cdot V_{g}-M\left(t\right)\cdot V_{c}=R_{ESR}\cdot I_{bat}\left(t\right)+L\cdot \frac{d}{dt}I_{bat}(t)
+$$
+
+Define the new input so the voltage terms on the left can be written together.
+
+$$
+M_{T}\left(t\right)=M\left(t\right)^{2}-M\left(t\right)\cdot \frac{V_{c}}{V_{g}}
+$$
+
+Completing the square gives a form that we can invert later.
+
+$$
+M_{T}\left(t\right)=\left(M\left(t\right)-\frac{V_{c}}{2V_{g}}\right)^{2}-\left(\frac{V_{c}}{2V_{g}}\right)^{2}
+$$
+
+The voltage-dependent offset is called $K_T$. This is where capacitor voltage enters the transformation.
+
+$$
 M_{T}\left(t\right)=\left(M\left(t\right)-K_{T}\right)^{2}-K_{T}^{2},K_{T}=\frac{V_{c}}{2V_{g}}
-\end{array}
 $$
 
 The left side is now $V_g M_T(t)$. With $M_T$ as the input, the rest is linear in battery current. Move to the $s$-domain to get the transfer function.
 
+With that definition, the RL equation has the new input on the left.
+
 $$
-\begin{array}{l}
-V_{g}\cdot M_{T}(t)=R_{ESR}\cdot I_{bat}\left(t\right)+L\cdot \frac{d}{dt}I_{bat}(t) \\
-V_{g}\cdot M_{T}\left(s\right)=R_{ESR}\cdot I_{bat}\left(s\right)+sL\cdot I_{bat}(s) \\
+V_{g}\cdot M_{T}(t)=R_{ESR}\cdot I_{bat}\left(t\right)+L\cdot \frac{d}{dt}I_{bat}(t)
+$$
+
+Move to the Laplace domain, where the current derivative becomes the $sL$ term.
+
+$$
+V_{g}\cdot M_{T}\left(s\right)=R_{ESR}\cdot I_{bat}\left(s\right)+sL\cdot I_{bat}(s)
+$$
+
+The transfer function relates the transformed command to battery current.
+
+$$
 G_{I_{bat},M_{T}}\left(s\right)=\frac{V_{g}}{sL+R}
-\end{array}
 $$
 
 [View slide 10](./assets/power-stage-modeling/slide-10.png)
@@ -112,12 +152,22 @@ $$
 
 Solve the completed-square expression for $M(t)$ and use the plus branch. The slide says the minus branch gives identical behavior and leaves the proof as an exercise. Treat the linearization and physical circuit together as the plant.
 
+Start from the completed-square form.
+
 $$
-\begin{array}{l}
-M_{T}\left(t\right)=\left(M\left(t\right)-K_{T}\right)^{2}-K_{T}^{2},K_{T}=\frac{V_{c}}{2V_{g}} \\
-M\left(t\right)=K_{T}\pm \sqrt{M_{T}\left(t\right)+K_{T}^{2}} \\
+M_{T}\left(t\right)=\left(M\left(t\right)-K_{T}\right)^{2}-K_{T}^{2},K_{T}=\frac{V_{c}}{2V_{g}}
+$$
+
+The inverse tells us how to turn a controller output back into a bridge command.
+
+$$
+M\left(t\right)=K_{T}\pm \sqrt{M_{T}\left(t\right)+K_{T}^{2}}
+$$
+
+The diagram labels the controller input to the combined model this way.
+
+$$
 u(t)\Leftrightarrow M_{T}(s)
-\end{array}
 $$
 
 $$
@@ -148,14 +198,34 @@ $$
 
 Start with the KVL equation above and multiply by $M(t)$. This time $M_T(t)$ is just $M(t)^2$, so there is no square to complete. The proposed transformation and the circuit are treated as one linear system. Notice the factor of $s$ in the numerator of the resulting transfer function.
 
+Multiplying by the command leaves a current integral for the capacitor term.
+
 $$
-\begin{array}{l}
-M\left(t\right)^{2}\cdot V_{g}=R_{ESR}\cdot I_{bat}\left(t\right)+L\cdot \frac{d}{dt}I_{bat}\left(t\right)+\frac{1}{C}\int I_{bat}\left(t\right)dt \\
-M_{T}\left(t\right)=M\left(t\right)^{2}, M\left(t\right)= \pm \sqrt{M_{T}\left(t\right)} \\
-V_{g}\cdot M_{T}(t)=R_{ESR}\cdot I_{bat}\left(t\right)+L\cdot \frac{d}{dt}I_{bat}(t)+\frac{1}{C}\int I_{bat}\left(t\right)dt \\
-V_{g}\cdot M_{T}\left(s\right)=R_{ESR}\cdot I_{bat}\left(s\right)+sL\cdot I_{bat}\left(s\right)+\frac{1}{sC}\cdot I_{bat}\left(s\right) \\
+M\left(t\right)^{2}\cdot V_{g}=R_{ESR}\cdot I_{bat}\left(t\right)+L\cdot \frac{d}{dt}I_{bat}\left(t\right)+\frac{1}{C}\int I_{bat}\left(t\right)dt
+$$
+
+Define the transformed command and its inverse.
+
+$$
+M_{T}\left(t\right)=M\left(t\right)^{2}, M\left(t\right)= \pm \sqrt{M_{T}\left(t\right)}
+$$
+
+Use the new command in the RLC equation.
+
+$$
+V_{g}\cdot M_{T}(t)=R_{ESR}\cdot I_{bat}\left(t\right)+L\cdot \frac{d}{dt}I_{bat}(t)+\frac{1}{C}\int I_{bat}\left(t\right)dt
+$$
+
+Move the derivative and integral into the Laplace domain.
+
+$$
+V_{g}\cdot M_{T}\left(s\right)=R_{ESR}\cdot I_{bat}\left(s\right)+sL\cdot I_{bat}\left(s\right)+\frac{1}{sC}\cdot I_{bat}\left(s\right)
+$$
+
+This gives the proposed command-to-current transfer function.
+
+$$
 G_{I_{bat},M_{T}}\left(s\right)=\frac{sV_{g}C}{s^{2}LC+sRC+1}
-\end{array}
 $$
 
 The approximation in the capacitor integral is tested in the next two slides.

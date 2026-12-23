@@ -6,7 +6,9 @@
 
 ## Section 3
 
-The model is a starting point. This section looks at what changes when the board values and signals differ from the model.
+The controller so far uses an idealized model. On the board, current samples include ripple and noise, and the resistance changes with the parts and their temperature. This section follows those differences through the feedback loop and looks at how sensitive the result is to the model values.
+
+The ADC noise estimates at the end lead into the next two sections. Sensing implementation asks when to sample, and Kalman filtering asks how to combine those readings with the model.
 
 [View slide 26](./assets/power-stage-modeling/slide-26.png)
 
@@ -73,7 +75,7 @@ $$
 
 ## Sensitivity and error values used in the slides
 
-The sensitivity expressions and error terms are:
+The first three expressions describe sensitivity to battery voltage, resistance, and inductance. The next three are the corresponding error terms labelled $E$ in the slide.
 
 $$
 \begin{array}{l}

@@ -6,7 +6,9 @@
 
 ## Section 5
 
-The slides compare sensing with state prediction and set up a discrete-time model for combining them.
+Even with a sample time chosen, the readings have uncertainty. We can also predict inductor current and capacitor voltage from the state-space model, but that prediction has its own errors. This section puts the two estimates side by side and starts a discrete-time model for combining them.
+
+The slides stop at that setup. The MSPM0 section uses Kalman-filter blocks in its data flow and budgets time for them. Keep the unresolved time indices below in mind before turning these equations into an update in firmware.
 
 [View slide 40](./assets/power-stage-modeling/slide-40.png)
 
@@ -25,12 +27,22 @@ $$
 
 The deck shows an Euler step for the model and the sensor estimates at samples $n$ and $n+1$.
 
+The Euler step predicts the next state using the current state and its rate of change. Here $T_s$ is the sample interval.
+
 $$
-\begin{array}{l}
-\left[\begin{matrix}i[n] \\ v_{c}[n]\end{matrix}\right]\to \left[\begin{matrix}i[n+1] \\ v_{c}[n+1]\end{matrix}\right]\approx \left[\begin{matrix}i\left[n\right] \\ v_{c}\left[n\right]\end{matrix}\right]+T_{s}\cdot \frac{d}{dt}\left[\begin{matrix}i(t) \\ v_{c}(t)\end{matrix}\right] \\
-\left[\begin{matrix}i[n] \\ v_{c}[n]\end{matrix}\right]=\left[\begin{matrix}H_{i}\cdot i_{sens}[n] \\ H_{v}\cdot v_{c,sens}[n]\end{matrix}\right], \\
+\left[\begin{matrix}i[n] \\ v_{c}[n]\end{matrix}\right]\to \left[\begin{matrix}i[n+1] \\ v_{c}[n+1]\end{matrix}\right]\approx \left[\begin{matrix}i\left[n\right] \\ v_{c}\left[n\right]\end{matrix}\right]+T_{s}\cdot \frac{d}{dt}\left[\begin{matrix}i(t) \\ v_{c}(t)\end{matrix}\right]
+$$
+
+The measured estimate uses sensor gains to convert the readings at sample $n$.
+
+$$
+\left[\begin{matrix}i[n] \\ v_{c}[n]\end{matrix}\right]=\left[\begin{matrix}H_{i}\cdot i_{sens}[n] \\ H_{v}\cdot v_{c,sens}[n]\end{matrix}\right],
+$$
+
+The same conversion applies to the next set of readings.
+
+$$
 \left[\begin{matrix}i[n+1] \\ v_{c}[n+1]\end{matrix}\right]=\left[\begin{matrix}H_{i}\cdot i_{sens}[n+1] \\ H_{v}\cdot v_{c,sens}[n+1]\end{matrix}\right]
-\end{array}
 $$
 
 These estimates have different uncertainties. The question for this section is whether combining them gives a better estimate.

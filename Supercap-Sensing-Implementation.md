@@ -6,7 +6,9 @@
 
 ## Section 4
 
-Use the PWM timer to choose when to sample. The timing diagrams in this section show which choices are available on the MSPM0.
+The controller needs readings that represent the current and voltage used in the model. The previous section showed why a sample near a switch transition can be misleading. Here we use the PWM timer events to choose sample points, then check how long it takes for a new measurement to affect the duty command.
+
+Read the timing diagrams in order. The first sampling choice changes as we consider low conversion ratios, switching noise, and the shadow-register update. The MSPM0 section returns to this timing when it lays out the work for each cycle.
 
 [View slide 33](./assets/power-stage-modeling/slide-33.png)
 

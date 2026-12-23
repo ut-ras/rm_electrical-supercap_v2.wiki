@@ -1,5 +1,9 @@
 # UT Robomasters – Supercap Power Stage Modeling
 
+The supercap power stage moves energy between the supercapacitor bank and the battery/load connection. It stores excess energy in the supercaps and releases it when the load needs it. The bridge and current controller need to handle both directions.
+
+These notes follow Egan’s presentation from the converter model to current control, then through measurement noise, sensor timing, state estimation, and the MSPM0 implementation plan.
+
 <a name="slide-01"></a>
 
 ## About the slides
@@ -10,12 +14,18 @@
 
 [Original PowerPoint (50 slides)](https://github.com/ut-ras/rm_electrical-supercap_v2/blob/878771c1db8d96f51e0c3c5127372fb73e3c168b/UT%20Robomasters%20%E2%80%93%20Supercap%20Power%20Stage%20Modeling.pptx)
 
-1. [Basics of the converter](Supercap-Converter-Basics)
-2. [Reverse charging and boost mode](Supercap-Reverse-Charging-and-Boost-Mode)
-3. [Disturbance rejection and robustness](Supercap-Disturbance-Rejection-and-Robustness)
-4. [Sensing implementation](Supercap-Sensing-Implementation)
-5. [Kalman filtering](Supercap-Kalman-Filtering)
-6. [MSPM0 implementation](Supercap-MSPM0-Implementation)
+## Start here
+
+| I want to understand… | Read | What it builds toward |
+| --- | --- | --- |
+| How the bridge controls current | [Basics of the converter](Supercap-Converter-Basics) | The toy model and feed-forward plus PI control |
+| How energy gets back out of the supercaps | [Reverse charging and boost mode](Supercap-Reverse-Charging-and-Boost-Mode) | Current direction, reverse-current limits, and the state-space model |
+| How real signals and parts differ from the model | [Disturbance rejection and robustness](Supercap-Disturbance-Rejection-and-Robustness) | Noise paths, sensitivity, and ADC uncertainty |
+| When to take measurements | [Sensing implementation](Supercap-Sensing-Implementation) | PWM events, sampling points, and update delay |
+| How measurements and predictions fit together | [Kalman filtering](Supercap-Kalman-Filtering) | A discrete-time state model for estimation |
+| How the controller fits on the microcontroller | [MSPM0 implementation](Supercap-MSPM0-Implementation) | Peripherals, data flow, and the cycle budget |
+
+For a first pass, read them in that order. If you are working on one part of the board or firmware, start with that row and follow the previous-section links when you need the model behind it.
 
 Each topic links to the original slide. Keep those handy for plot labels, schematics, and equations marked for review.
 

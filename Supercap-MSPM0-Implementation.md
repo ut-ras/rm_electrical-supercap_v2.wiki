@@ -6,7 +6,9 @@
 
 ## Section 6
 
-This section records the peripheral plan, data flow, timing, and estimated cycle budgets.
+This is where the model, controller, measurements, and state estimates meet the microcontroller. Follow the ADC readings through the filter and control blocks to the PWM outputs, then compare the work in one cycle with the estimated clock budget.
+
+These slides record the implementation plan and its open work. DMA is still a possibility, some cycle estimates have question marks, and the call graph remains WIP. Use the diagrams alongside the earlier sampling discussion when checking whether the measurements and calculations fit before the next update.
 
 [View slide 43](./assets/power-stage-modeling/slide-43.png)
 
@@ -55,7 +57,7 @@ The slide budgets about 1,000 clock cycles if measurement happens at the start o
 4. Calculate $i_e=i_{ref}-i_{bat}$ and use the PI output for $M_T[n]$.
 5. Calculate $M[n]$ and apply the anti-windup checks. Output $M[n]$.
 
-The PI expression, inverse transformation, and bounds on the slide are:
+The PI step works with the current error. The inverse then converts its output into the bridge command. The last line lists the predicted-current and command bounds used for anti-windup in the slide.
 
 $$
 \begin{array}{l}

@@ -6,7 +6,9 @@
 
 ## Section 2
 
-Put the converter back in the full circuit, then see what happens when the current reference goes negative in PLECS.
+The first section found a way to control battery current. Here we ask whether that same controller can move smoothly between storing energy in the supercaps and returning it to the battery/load connection. We check the current signs and the inverse transformation’s limit, then move to the state-space model.
+
+Current direction matters throughout this section. The slides use negative battery current for current flowing into the battery, and relate battery current to inductor current through $M(t)$. Keep both signs in view when reading the diagrams. The [sign-convention question on slide 21](Supercap-Reverse-Charging-and-Boost-Mode#slide-21) still needs confirmation before the displayed maximum is used as a signed current limit.
 
 [View slide 17](./assets/power-stage-modeling/slide-17.png)
 
@@ -99,18 +101,28 @@ The source labels the time range “0s<t<????”. It shows the full trace and a 
 
 Start from the KVL and KCL equations for the RLC branch. Rearrange them to get the derivatives of $i(t)$ and $v_c(t)$ and the output $i_{bat}$. Combine the two states in one vector and integrate the state derivatives to implement the model in PLECS.
 
-$$
-\begin{array}{l}
-M\left(t\right)\cdot V_{g}\left(t\right)-R\cdot i\left(t\right)-v_{c}\left(t\right)-L\cdot \frac{di(t)}{dt}=0 \\
-i\left(t\right)=C\cdot \frac{dv_{c}(t)}{dt}
-\end{array}
-$$
+The loop equation accounts for the applied voltage, resistive drop, capacitor voltage, and inductor voltage.
 
 $$
-\begin{array}{l}
-\frac{d}{dt}\left[\begin{matrix}i(t) \\ v_{c}(t)\end{matrix}\right]=\left[\begin{matrix}\frac{1}{L}\cdot \left(M\left(t\right)\cdot V_{g}\left(t\right)-R\cdot i\left(t\right)-v_{c}(t)\right) \\ \frac{1}{C}\cdot i\left(t\right)\end{matrix}\right] \\
+M\left(t\right)\cdot V_{g}\left(t\right)-R\cdot i\left(t\right)-v_{c}\left(t\right)-L\cdot \frac{di(t)}{dt}=0
+$$
+
+The capacitor equation relates branch current to the rate of change of capacitor voltage.
+
+$$
+i\left(t\right)=C\cdot \frac{dv_{c}(t)}{dt}
+$$
+
+The two rows give the rates of change of the state variables. The PLECS model integrates these to get current and voltage.
+
+$$
+\frac{d}{dt}\left[\begin{matrix}i(t) \\ v_{c}(t)\end{matrix}\right]=\left[\begin{matrix}\frac{1}{L}\cdot \left(M\left(t\right)\cdot V_{g}\left(t\right)-R\cdot i\left(t\right)-v_{c}(t)\right) \\ \frac{1}{C}\cdot i\left(t\right)\end{matrix}\right]
+$$
+
+The output relation converts branch current back to battery current.
+
+$$
 i_{bat}=M\left(t\right)\cdot i\left(t\right)
-\end{array}
 $$
 
 [![Converter circuit and the PLECS state-space blocks marked KVL and KCL](./assets/power-stage-modeling/slide-23.png)](./assets/power-stage-modeling/slide-23.png)
