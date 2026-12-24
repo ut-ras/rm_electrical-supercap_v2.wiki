@@ -35,7 +35,7 @@ Each topic links to the original slide. The [50-slide checklist](Supercap-Slide-
 
 ## PLECS toy model
 
-This screenshot shows the toy model as it looked when the slides were made. Open [Power Stage Simulation - Toy Model.plecs](https://github.com/ut-ras/rm_electrical-supercap_v2/blob/878771c1db8d96f51e0c3c5127372fb73e3c168b/Sims_and_Design/Circuit%20Simulations/Power%20Stage%20Simulation%20-%20Toy%20Model.plecs) in PLECS. Ask Egan if you get stuck on part of the model.
+This screenshot shows the toy model as it looked when the slides were made. Open [Power Stage Simulation - Toy Model.plecs](https://github.com/ut-ras/rm_electrical-supercap_v2/blob/878771c1db8d96f51e0c3c5127372fb73e3c168b/Sims_and_Design/Circuit%20Simulations/Power%20Stage%20Simulation%20-%20Toy%20Model.plecs) in PLECS. Ask the current Supercap lead(s) if you get stuck on part of the model.
 
 [![Original PLECS screenshot comparing feed-forward PI control and PI-squared control](./assets/power-stage-modeling/toy-model.png)](./assets/power-stage-modeling/toy-model.png)
 
